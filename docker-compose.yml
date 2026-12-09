@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: recoveriq-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: recoveriq
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - recoveriq_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d recoveriq"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  recoveriq_postgres_data:
